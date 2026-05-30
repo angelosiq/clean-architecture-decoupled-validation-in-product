@@ -1,33 +1,50 @@
 import Product from "./product";
 
+const validUuid = "550e8400-e29b-41d4-a716-446655440000";
+
 describe("Product unit tests", () => {
   it("should throw error when id is empty", () => {
     expect(() => {
-      const product = new Product("", "Product 1", 100);
-    }).toThrowError("Id is required");
+      new Product("", "Product 1", 100);
+    }).toThrowError("Invalid uuid");
   });
 
   it("should throw error when name is empty", () => {
     expect(() => {
-      const product = new Product("123", "", 100);
+      new Product(validUuid, "", 100);
     }).toThrowError("Name is required");
   });
 
   it("should throw error when price is less than zero", () => {
     expect(() => {
-      const product = new Product("123", "Name", -1);
+      new Product(validUuid, "Name", -1);
     }).toThrowError("Price must be greater than zero");
   });
 
   it("should change name", () => {
-    const product = new Product("123", "Product 1", 100);
+    const product = new Product(validUuid, "Product 1", 100);
     product.changeName("Product 2");
     expect(product.name).toBe("Product 2");
   });
 
   it("should change price", () => {
-    const product = new Product("123", "Product 1", 100);
+    const product = new Product(validUuid, "Product 1", 100);
     product.changePrice(150);
     expect(product.price).toBe(150);
+  });
+
+  it("should create product with generated id", () => {
+    const product = Product.createProduct("Product 1", 100);
+    expect(product.id).toMatch(
+      /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+    );
+    expect(product.name).toBe("Product 1");
+    expect(product.price).toBe(100);
+  });
+
+  it("should reject invalid uuid via constructor", () => {
+    expect(() => new Product("123", "Product 1", 100)).toThrowError(
+      "Invalid uuid"
+    );
   });
 });

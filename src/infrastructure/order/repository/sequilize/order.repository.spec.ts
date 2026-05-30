@@ -44,7 +44,7 @@ describe("Order repository test", () => {
     await customerRepository.create(customer);
 
     const productRepository = new ProductRepository();
-    const product = new Product("123", "Product 1", 10);
+    const product = Product.createProduct("Product 1", 10);
     await productRepository.create(product);
 
     const ordemItem = new OrderItem(
@@ -55,7 +55,7 @@ describe("Order repository test", () => {
       2
     );
 
-    const order = new Order("123", "123", [ordemItem]);
+    const order = new Order("123", customer.id, [ordemItem]);
 
     const orderRepository = new OrderRepository();
     await orderRepository.create(order);
@@ -76,7 +76,7 @@ describe("Order repository test", () => {
           price: ordemItem.price,
           quantity: ordemItem.quantity,
           order_id: "123",
-          product_id: "123",
+          product_id: product.id,
         },
       ],
     });

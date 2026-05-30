@@ -1,6 +1,5 @@
 import Product from "../entity/product";
 import ProductInterface from "../entity/product.interface";
-import { v4 as uuid } from "uuid";
 import ProductB from "../entity/product-b";
 
 export default class ProductFactory {
@@ -11,9 +10,9 @@ export default class ProductFactory {
   ): ProductInterface {
     switch (type) {
       case "a":
-        return new Product(uuid(), name, price);
+        return Product.createProduct(name, price);
       case "b":
-        return new ProductB(uuid(), name, price);
+        return ProductB.createProductB(name, price);
       default:
         throw new Error("Product type not supported");
     }
