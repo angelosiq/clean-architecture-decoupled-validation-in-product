@@ -38,6 +38,27 @@ Run a single use case (example):
 npx jest src/usecase/product/create
 ```
 
+Run the entity and value-object tests (Notification Pattern):
+
+```bash
+npx jest src/domain/product src/domain/@shared
+```
+
+## Notification Pattern
+
+Entities validate themselves by **accumulating** errors instead of throwing on
+the first broken rule. Each entity carries a `notification` (see
+`src/domain/@shared/notification/`); `validate()` adds an error per violated
+rule, and the entity is considered invalid only when
+`notification.hasErrors()`. The constructor throws a single `NotificationError`
+holding **all** collected errors at once.
+
+This applies to `Product`/`ProductB` (hand-rolled `validate()` for name/price)
+and to the shared `UUID` value object, whose id error is lifted into the
+owning entity's notification via `Entity.setId`. So an invalid id, an empty
+name, and a negative price all surface together rather than one at a time.
+`Customer` follows the same pattern using its Yup validator.
+
 ## Project structure
 
 - `src/domain/` — entities, value objects, factories, repository interfaces

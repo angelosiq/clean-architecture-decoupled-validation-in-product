@@ -11,7 +11,7 @@ export default class Customer extends Entity {
 
   constructor(id: string, name: string) {
     super();
-    this._id = id;
+    this.setId(id);
     this._name = name;
     this.validate();
     if (this.notification.hasErrors()) {

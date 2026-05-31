@@ -1,3 +1,4 @@
+import NotificationError from "../../@shared/notification/notification.error";
 import Product from "./product";
 
 const validUuid = "550e8400-e29b-41d4-a716-446655440000";
@@ -46,5 +47,43 @@ describe("Product unit tests", () => {
     expect(() => new Product("123", "Product 1", 100)).toThrowError(
       "Invalid uuid"
     );
+  });
+
+  it("should accumulate name and price errors", () => {
+    expect.assertions(3);
+    try {
+      new Product(validUuid, "", -1);
+    } catch (e) {
+      const err = e as NotificationError;
+      expect(err.errors.length).toBe(2);
+      expect(err.errors).toContainEqual({
+        context: "product",
+        message: "Name is required",
+      });
+      expect(err.errors).toContainEqual({
+        context: "product",
+        message: "Price must be greater than zero",
+      });
+    }
+  });
+
+  it("should accumulate id, name and price errors together", () => {
+    try {
+      new Product("invalid", "", -1);
+    } catch (e) {
+      const err = e as NotificationError;
+      expect(err.errors).toContainEqual({
+        context: "uuid",
+        message: "Invalid uuid",
+      });
+      expect(err.errors).toContainEqual({
+        context: "product",
+        message: "Name is required",
+      });
+      expect(err.errors).toContainEqual({
+        context: "product",
+        message: "Price must be greater than zero",
+      });
+    }
   });
 });

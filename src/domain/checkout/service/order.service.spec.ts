@@ -4,7 +4,10 @@ import OrderItem from "../entity/order_item";
 import OrderService from "./order.service";
 describe("Order service unit tets", () => {
   it("should place an order", () => {
-    const customer = new Customer("c1", "Customer 1");
+    const customer = new Customer(
+      "550e8400-e29b-41d4-a716-446655440000",
+      "Customer 1"
+    );
     const item1 = new OrderItem("i1", "Item 1", 10, "p1", 1);
 
     const order = OrderService.placeOrder(customer, [item1]);

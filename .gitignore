@@ -2,3 +2,5 @@ node_modules
 .vscode
 .swc
 dist
+coverage
+.nyc_output

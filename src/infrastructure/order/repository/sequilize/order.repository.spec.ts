@@ -12,6 +12,8 @@ import OrderItemModel from "./order-item.model";
 import OrderModel from "./order.model";
 import OrderRepository from "./order.repository";
 
+const validUuid = "550e8400-e29b-41d4-a716-446655440000";
+
 describe("Order repository test", () => {
   let sequelize: Sequelize;
 
@@ -22,7 +24,6 @@ describe("Order repository test", () => {
       logging: false,
       sync: { force: true },
     });
-
     await sequelize.addModels([
       CustomerModel,
       OrderModel,
@@ -38,15 +39,13 @@ describe("Order repository test", () => {
 
   it("should create a new order", async () => {
     const customerRepository = new CustomerRepository();
-    const customer = new Customer("123", "Customer 1");
+    const customer = new Customer(validUuid, "Customer 1");
     const address = new Address("Street 1", 1, "Zipcode 1", "City 1");
     customer.changeAddress(address);
     await customerRepository.create(customer);
-
     const productRepository = new ProductRepository();
     const product = Product.createProduct("Product 1", 10);
     await productRepository.create(product);
-
     const ordemItem = new OrderItem(
       "1",
       product.name,
@@ -54,20 +53,16 @@ describe("Order repository test", () => {
       product.id,
       2
     );
-
     const order = new Order("123", customer.id, [ordemItem]);
-
     const orderRepository = new OrderRepository();
     await orderRepository.create(order);
-
     const orderModel = await OrderModel.findOne({
       where: { id: order.id },
       include: ["items"],
     });
-
     expect(orderModel.toJSON()).toStrictEqual({
       id: "123",
-      customer_id: "123",
+      customer_id: validUuid,
       total: order.total(),
       items: [
         {

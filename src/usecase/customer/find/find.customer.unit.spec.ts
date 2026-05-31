@@ -1,11 +1,9 @@
-import { Sequelize } from "sequelize-typescript";
 import Customer from "../../../domain/customer/entity/customer";
 import Address from "../../../domain/customer/value-object/address";
-import CustomerModel from "../../../infrastructure/customer/repository/sequelize/customer.model";
-import CustomerRepository from "../../../infrastructure/customer/repository/sequelize/customer.repository";
 import FindCustomerUseCase from "./find.customer.usecase";
 
-const customer = new Customer("123", "John");
+const validUuid = "550e8400-e29b-41d4-a716-446655440000";
+const customer = new Customer(validUuid, "John");
 const address = new Address("Street", 123, "Zip", "City");
 customer.changeAddress(address);
 
@@ -22,13 +20,11 @@ describe("Unit Test find customer use case", () => {
   it("should find a customer", async () => {
     const customerRepository = MockRepository();
     const usecase = new FindCustomerUseCase(customerRepository);
-
     const input = {
-      id: "123",
+      id: validUuid,
     };
-
     const output = {
-      id: "123",
+      id: validUuid,
       name: "John",
       address: {
         street: "Street",
@@ -37,9 +33,7 @@ describe("Unit Test find customer use case", () => {
         zip: "Zip",
       },
     };
-
     const result = await usecase.execute(input);
-
     expect(result).toEqual(output);
   });
 
@@ -49,11 +43,9 @@ describe("Unit Test find customer use case", () => {
       throw new Error("Customer not found");
     });
     const usecase = new FindCustomerUseCase(customerRepository);
-
     const input = {
-      id: "123",
+      id: validUuid,
     };
-
     expect(() => {
       return usecase.execute(input);
     }).rejects.toThrow("Customer not found");

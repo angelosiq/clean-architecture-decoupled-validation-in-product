@@ -1,6 +1,8 @@
 import Address from "../value-object/address";
 import Customer from "./customer";
 
+const validUuid = "550e8400-e29b-41d4-a716-446655440000";
+
 describe("Customer unit tests", () => {
   it("should throw error when id is empty", () => {
     expect(() => {
@@ -22,7 +24,7 @@ describe("Customer unit tests", () => {
 
   it("should change name", () => {
     // Arrange
-    const customer = new Customer("123", "John");
+    const customer = new Customer(validUuid, "John");
 
     // Act
     customer.changeName("Jane");
@@ -32,7 +34,7 @@ describe("Customer unit tests", () => {
   });
 
   it("should activate customer", () => {
-    const customer = new Customer("1", "Customer 1");
+    const customer = new Customer(validUuid, "Customer 1");
     const address = new Address("Street 1", 123, "13330-250", "São Paulo");
     customer.Address = address;
 
@@ -43,13 +45,13 @@ describe("Customer unit tests", () => {
 
   it("should throw error when address is undefined when you activate a customer", () => {
     expect(() => {
-      const customer = new Customer("1", "Customer 1");
+      const customer = new Customer(validUuid, "Customer 1");
       customer.activate();
     }).toThrowError("Address is mandatory to activate a customer");
   });
 
   it("should deactivate customer", () => {
-    const customer = new Customer("1", "Customer 1");
+    const customer = new Customer(validUuid, "Customer 1");
 
     customer.deactivate();
 
@@ -57,7 +59,7 @@ describe("Customer unit tests", () => {
   });
 
   it("should add reward points", () => {
-    const customer = new Customer("1", "Customer 1");
+    const customer = new Customer(validUuid, "Customer 1");
     expect(customer.rewardPoints).toBe(0);
 
     customer.addRewardPoints(10);
