@@ -53,11 +53,26 @@ rule, and the entity is considered invalid only when
 `notification.hasErrors()`. The constructor throws a single `NotificationError`
 holding **all** collected errors at once.
 
-This applies to `Product`/`ProductB` (hand-rolled `validate()` for name/price)
-and to the shared `UUID` value object, whose id error is lifted into the
-owning entity's notification via `Entity.setId`. So an invalid id, an empty
-name, and a negative price all surface together rather than one at a time.
-`Customer` follows the same pattern using its Yup validator.
+This applies to `Product`/`ProductB` and to the shared `UUID` value object,
+whose id error is lifted into the owning entity's notification via
+`Entity.setId`. So an invalid id, an empty name, and a negative price all
+surface together rather than one at a time. `Customer` follows the same
+pattern using its Yup validator.
+
+## Decoupled validation (Validator Factory)
+
+Both `Product` and `ProductB` delegate validation to a dedicated Yup validator
+(`ProductYupValidator`) created through `ProductValidatorFactory`, mirroring
+the pattern already used for `Customer`. The entities' `validate()` methods
+contain a single delegation call; all rules live in the validator class. This
+keeps entities free of validation logic and makes the rules easy to swap or
+extend independently.
+
+Run the product domain tests (validator + factory + entities):
+
+```bash
+npx jest src/domain/product
+```
 
 ## Project structure
 
